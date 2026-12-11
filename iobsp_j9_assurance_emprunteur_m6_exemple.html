@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — le dossier que l'assurance bloquait</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 9 <span>/</span> Les assurances emprunteurs — Module 6</div><h1>Exemple commenté — le dossier que l'assurance bloquait</h1><p class="sous">Un client solvable, un prêt refusé</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">LA SITUATION</span>M. Lemaire, 54 ans, chef d&#x27;équipe dans le bâtiment. Revenus stables, aucun incident, 15 000 € d&#x27;apport. Il emprunte 185 000 € sur 20 ans au taux nominal de 3,22 % pour sa résidence principale. Mensualité hors assurance : 1 046,50 €. Son taux d&#x27;endettement est confortable et son reste à vivre largement suffisant. Sur le plan de la solvabilité, ce dossier ne pose aucune difficulté. Il déclare au questionnaire de santé un antécédent pour lequel il est suivi. L&#x27;assureur du contrat de groupe applique une surprime de 150 %. Quinze jours plus tard, la banque annonce que le dossier ne peut pas aboutir. Client, montants et taux fictifs. Les taux d&#x27;assurance sont des valeurs de démonstration.</div>
+</div>
+<h2>Pourquoi le dossier bloque</h2>
+<h2>Ce n&#x27;est pas la solvabilité — c&#x27;est le TAEG</h2>
+<div class="carte">
+<p>Avec la surprime, la cotisation d&#x27;assurance atteint 254,38 € par mois la première année. Ajoutée à la mensualité de crédit, elle porte l&#x27;échéance à 1 300,88 €.</p>
+<table><thead><tr>
+<th></th>
+<th>Taux nominal</th>
+<th>TAEG</th>
+</tr></thead><tbody>
+<tr><td>Contrat de groupe, surprime de 150 %</td><td>3,22 %</td><td>5,92 %</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LE MÉCANISME, EN UNE PHRASE</span>Le taux nominal du crédit n&#x27;a rien d&#x27;anormal. Mais l&#x27;assurance entre dans le TAEG — rappel du module 1 et de la journée 5 — et c&#x27;est le TAEG qui se compare au <b>TAUX D&#x27;USURE</b>. Un TAEG qui franchit le seuil rend le prêt illégal. La banque ne peut pas le consentir.</div>
+<p>M. Lemaire est parfaitement capable de rembourser. Il ne comprend pas pourquoi on lui refuse un crédit qu&#x27;il peut assumer — et personne ne le lui a expliqué.</p>
+</div>
+<h2>Ce que vous faites</h2>
+<h2>Premier levier — la délégation</h2>
+<div class="carte">
+<p>Rappel du module 3 : les assureurs individuels tarifent au cas par cas. Un profil mal traité chez l&#x27;un peut l&#x27;être nettement mieux chez l&#x27;autre, selon leur politique de risques et leur expérience sur certains antécédents. Vous faites chiffrer auprès de plusieurs assureurs. Un premier revient avec une surprime de 75 % au lieu de 150.</p>
+<table><thead><tr>
+<th></th>
+<th>Assurance/mois</th>
+<th>TAEG</th>
+</tr></thead><tbody>
+<tr><td>Contrat de groupe — surprime 150 %</td><td>254,38 €</td><td>5,92 %</td></tr>
+<tr><td>Délégation A — surprime 75 %</td><td>161,88 €</td><td>4,99 %</td></tr>
+</tbody></table>
+<p>Près d&#x27;un point de TAEG en moins, sans que le crédit n&#x27;ait changé.</p>
+</div>
+<h2>Second levier — la convention <b>AERAS</b></h2>
+<div class="carte">
+<p>Rappel de la journée 7 : la convention organise un examen à plusieurs niveaux, et un refus ou une surprime au premier niveau n&#x27;est pas définitif. Elle prévoit en outre un mécanisme d&#x27;écrêtement plafonnant les surprimes pour les emprunteurs situés sous un certain seuil de revenus. Le dossier est présenté à ce titre. Après examen approfondi, un assureur retient une tarification sans surprime, l&#x27;antécédent étant apprécié différemment au vu des pièces médicales complètes.</p>
+<table><thead><tr>
+<th></th>
+<th>Assurance/mois</th>
+<th>TAEG</th>
+</tr></thead><tbody>
+<tr><td>Contrat de groupe — surprime 150 %</td><td>254,38 €</td><td>5,92 %</td></tr>
+<tr><td>Délégation A — surprime 75 %</td><td>161,88 €</td><td>4,99 %</td></tr>
+<tr><td>Délégation B — après examen approfondi</td><td>104,83 €</td><td>4,39 %</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">CE QUE LE DOSSIER A GAGNÉ</span>1,53 point de TAEG — de 5,92 % à 4,39 % — sans que le taux du crédit ne bouge d&#x27;un centième. Et sur le coût de l&#x27;assurance : environ 35 300 € contre environ 14 500 € sur la durée du prêt, soit plus de 20 000 € d&#x27;écart.</div>
+</div>
+<h2>Ce que vous lui avez dit — et ce que vous ne lui avez pas dit</h2>
+<h2>La manière compte autant que la technique</h2>
+<div class="carte">
+<p>Vous, au premier entretien — « Compte tenu de votre âge et de votre métier, la tarification de l&#x27;assurance va peser dans ce dossier. Je préfère vous le dire maintenant plutôt qu&#x27;au moment de l&#x27;offre. Et si vous avez un élément de santé à déclarer, le dossier peut demander un examen plus long : prévoyons du délai. »</p>
+<p>Vous, après la surprime de 150 % — « La première réponse n&#x27;est pas la seule possible. Il existe un dispositif qui va organiser un examen approfondi de votre dossier, et je vais par ailleurs faire chiffrer auprès d&#x27;autres assureurs. »</p>
+<div class="enc"><span class="t">CE QUE VOUS N&#x27;AVEZ PAS DIT</span>« Ne vous inquiétez pas, ça va passer. » — formule proscrite, vue en journée 7. Vous n&#x27;avez promis aucun tarif. Vous n&#x27;avez rien commenté de sa situation personnelle. Les facteurs de tarification se constatent, ils ne se jugent pas.</div>
+</div>
+<h2>Ce que ce dossier démontre</h2>
+<div class="carte">
+<table><thead><tr>
+<th>L&#x27;idée reçue</th>
+<th>La réalité</th>
+</tr></thead><tbody>
+<tr><td>« Un dossier refusé, c&#x27;est un problème de solvabilité »</td><td>Ici, la solvabilité était excellente. C&#x27;est le TAEG qui rendait le prêt illégal</td></tr>
+<tr><td>« Une surprime, c&#x27;est la réponse du marché »</td><td>C&#x27;est la réponse d&#x27;un assureur, à ce moment. Un autre peut apprécier le risque différemment</td></tr>
+<tr><td>« Le taux du crédit est le sujet »</td><td>Le taux nominal n&#x27;a pas bougé d&#x27;un centième sur tout ce dossier</td></tr>
+<tr><td>« On verra l&#x27;assurance à la fin »</td><td>Sur ce type de profil, c&#x27;est par là qu&#x27;il faut commencer</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LES DEUX AUTRES LEVIERS, NON MOBILISÉS ICI</span><b>LA DISPENSE DE QUESTIONNAIRE</b> (module 4) : elle supposait une part assurée ≤ 200 000 € par emprunteur ET un remboursement avant le 60e anniversaire. À 54 ans sur 20 ans, la seconde condition n&#x27;était pas remplie. <b>LA QUOTITÉ</b> (module 1) : M. Lemaire emprunte seul, la répartition n&#x27;était pas mobilisable. Sur un couple, c&#x27;eût été une piste — à condition d&#x27;expliquer la moindre couverture acceptée.</div>
+<div class="enc"><span class="t">LE FIL DU MODULE, ET DE LA JOURNÉE</span><b>SUR LES DOSSIERS À RISQUE AGGRAVÉ</b>, <b>CE N&#x27;EST PAS LA SOLVABILITÉ QUI BLOQUE</b>. <b>C&#x27;EST L&#x27;ASSURANCE</b>.</div>
+<p>Et c&#x27;est précisément là que se joue votre valeur ajoutée : anticiper, faire jouer la concurrence, mobiliser les dispositifs existants — et expliquer, sans jamais promettre.</p>
+<p>Sources vérifiées le 10 décembre 2026 : facteurs de tarification et réponses de l&#x27;assureur au risque, d&#x27;après des sources professionnelles concordantes. Rappels de la journée 5 (l&#x27;assurance entre dans le TAEG ; le TAEG se compare au taux d&#x27;usure), de la journée 7 module 6 (convention <b>AERAS</b>, examen à plusieurs niveaux, mécanisme d&#x27;écrêtement, formule proscrite) et des modules 1, 3 et 4 de cette journée. Arrêté du 18 juillet 2022, annexe A, section A.4. Les calculs ont été effectués et vérifiés en interne, pour un prêt de 185 000 € sur 240 mois à 3,22 %, avec calcul du TAEG par résolution numérique et prime dégressive sur capital restant dû pour les coûts totaux. <b>RÉSERVES</b> : les taux d&#x27;assurance et niveaux de surprime retenus sont des <b>VALEURS DE DÉMONSTRATION</b> et ne constituent en aucun cas un barème ; les seuils du taux d&#x27;usure, publiés</p>
+<p>trimestriellement, ne sont pas chiffrés ici ; le montant de l&#x27;écrêtement <b>AERAS</b> et le seuil de revenus qui l&#x27;ouvre ne sont pas chiffrés — voir la journée 7. Client, montants, échanges et décisions d&#x27;assureurs fictifs.</p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div></body></html>
